@@ -69,6 +69,8 @@ class ReturnControllerTest extends TestCase {
 		$this->assertIsInt( $config_id );
 
 		$this->config_id = $config_id;
+
+		\add_filter( 'pronamic_payment_redirect_url', $this->get_payment_redirect_url( ... ), 10, 0 );
 	}
 
 	/**
@@ -80,6 +82,15 @@ class ReturnControllerTest extends TestCase {
 		\wp_delete_post( $this->config_id, true );
 
 		parent::tear_down();
+	}
+
+	/**
+	 * Get payment redirect URL.
+	 *
+	 * @return string
+	 */
+	private function get_payment_redirect_url() {
+		return 'https://example.com/payment-return-page/';
 	}
 
 	/**
@@ -173,6 +184,7 @@ class ReturnControllerTest extends TestCase {
 		$response = $this->request_return( $payment, '1001', 'COMPLETED' );
 
 		$this->assertEquals( 303, $response->get_status() );
+		$this->assertEquals( $this->get_payment_redirect_url(), $response->get_headers()['Location'] );
 		$this->assertEquals( PaymentStatus::SUCCESS, $this->reload_payment( $payment )->get_status() );
 		$this->assertEquals( 1, $this->count_return_notes( $payment ) );
 	}
@@ -189,6 +201,7 @@ class ReturnControllerTest extends TestCase {
 		$response = $this->request_return( $payment_b, '1001', 'COMPLETED' );
 
 		$this->assertEquals( 303, $response->get_status() );
+		$this->assertEquals( \home_url( '/' ), $response->get_headers()['Location'] );
 		$this->assertEquals( PaymentStatus::OPEN, $this->reload_payment( $payment_b )->get_status() );
 		$this->assertEquals( PaymentStatus::OPEN, $this->reload_payment( $payment_a )->get_status() );
 		$this->assertEquals( 0, $this->count_return_notes( $payment_b ) );
@@ -205,6 +218,7 @@ class ReturnControllerTest extends TestCase {
 		$response = $this->request_return( $payment, '1001', 'COMPLETED', \str_repeat( '0', 128 ) );
 
 		$this->assertEquals( 303, $response->get_status() );
+		$this->assertEquals( \home_url( '/' ), $response->get_headers()['Location'] );
 		$this->assertEquals( PaymentStatus::OPEN, $this->reload_payment( $payment )->get_status() );
 		$this->assertEquals( 0, $this->count_return_notes( $payment ) );
 	}
@@ -220,6 +234,7 @@ class ReturnControllerTest extends TestCase {
 		$response = $this->request_return( $payment, '1001', 'COMPLETED' );
 
 		$this->assertEquals( 303, $response->get_status() );
+		$this->assertEquals( \home_url( '/' ), $response->get_headers()['Location'] );
 		$this->assertEquals( PaymentStatus::OPEN, $this->reload_payment( $payment )->get_status() );
 		$this->assertEquals( 0, $this->count_return_notes( $payment ) );
 	}

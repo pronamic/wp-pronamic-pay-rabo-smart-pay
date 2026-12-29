@@ -6,6 +6,10 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Fixed
+
+- The return URL handler now redirects to the home page when the return parameters are not valid for the payment. See: https://github.com/pronamic/wp-pronamic-pay-rabo-smart-pay/issues/59
+
 ## [5.0.2] - 2026-11-24
 
 ### Fixed

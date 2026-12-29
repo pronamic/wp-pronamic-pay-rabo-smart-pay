@@ -35,6 +35,7 @@ final class Integration extends AbstractGatewayIntegration {
 	 * Construct OmniKassa 2.0 integration.
 	 *
 	 * @param array<string, string|array<string>> $args Arguments.
+	 * @phpstan-param array{api_url?: string, dashboard_url?: string, id?: string, manual_url?: string, name?: string, product_url?: string, provider?: string, supports?: array<string>, ...} $args
 	 */
 	public function __construct( $args = [] ) {
 		$args = \wp_parse_args(
