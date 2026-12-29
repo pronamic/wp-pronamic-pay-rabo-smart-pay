@@ -192,12 +192,15 @@ final class ReturnController {
 				}
 			}
 
+			// Only return to the payment return page if the return parameters belong to this payment.
+			$location = $is_valid ? $payment->get_return_redirect_url() : \home_url( '/' );
+
 			/**
 			 * 303 See Other.
 			 *
 			 * @link https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303
 			 */
-			$result = new \WP_REST_Response( null, 303, [ 'Location' => $payment->get_return_redirect_url() ] );
+			$result = new \WP_REST_Response( null, 303, [ 'Location' => $location ] );
 
 			return $result;
 		} catch ( \Exception $e ) {
